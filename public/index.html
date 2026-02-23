@@ -1,0 +1,130 @@
+<!--http://localhost:5000/-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCar - Premium Car Rentals</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="logo">Easy<span>Car</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#cars">Cars</a>
+
+        <button id="dashboardBtn"
+                class="btn-outline"
+                onclick="window.location.href='dashboard.html'"
+                style="display:none;">
+            📋 My Bookings
+        </button>
+
+        <button id="loginBtn"
+                class="btn-outline"
+                onclick="window.location.href='login.html'">
+            Login
+        </button>
+
+        <button id="logoutBtn"
+                class="btn-dark"
+                onclick="logout()"
+                style="display:none;">
+            Logout
+        </button>
+    </nav>
+</header>
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Rent Premium Cars Effortlessly</h1>
+        <p>Choose from a wide range of vehicles at the best daily and hourly prices.</p>
+        <a href="#cars" class="btn-primary">Browse Cars</a>
+    </div>
+</section>
+
+<!-- ================= CARS SECTION ================= -->
+
+<section class="cars-section" id="cars">
+
+    <div class="cars-header">
+        <h2 class="section-title">Available Cars</h2>
+
+        <div class="filter-bar">
+            <select id="cityFilter" class="city-dropdown">
+                <option value="">All Cities</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Cars will load dynamically -->
+    <div id="carsContainer"></div>
+
+</section>
+
+<!-- ================= BOOKING MODAL ================= -->
+
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal()">×</button>
+
+        <h2 class="modal-title" id="modalTitle">Book Car</h2>
+
+        <div class="form-group">
+            <label for="startDate">Start Date & Time</label>
+            <input type="datetime-local"
+                   id="startDate"
+                   class="form-input"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="endDate">End Date & Time</label>
+            <input type="datetime-local"
+                   id="endDate"
+                   class="form-input"
+                   required>
+        </div>
+
+        <div id="bookingSummary"
+             class="booking-summary"
+             style="display:none;">
+            <h4>Booking Summary</h4>
+            <p id="summaryDetails"></p>
+        </div>
+
+        <button class="btn-confirm"
+                onclick="confirmBooking()">
+            Confirm Booking
+        </button>
+
+    </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast" class="toast"></div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EasyCar - Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="brand">Easy<span style="color:#d4af37;">Car</span></div>
+
+        <ul class="menu">
+            <li onclick="window.location.href='dashboard.html'">Dashboard</li>
+            <li onclick="window.location.href='index.html'">Browse Cars</li>
+            <li onclick="logout()">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main">
+
+        <!-- Page Title -->
+        <div class="topbar">
+            <h2>Dashboard Overview</h2>
+        </div>
+
+        <!-- ================= STATS SECTION ================= -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3 id="totalBookings">0</h3>
+                <p>Total Bookings</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="totalSpent">₹0</h3>
+                <p>Total Spent</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="activeRentals">0</h3>
+                <p>Active Rentals</p>
+            </div>
+
+        </div>
+
+        <!-- ================= BOOKING HISTORY ================= -->
+        <div class="table-card">
+            <h3>Booking History</h3>
+
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Car</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data loads dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+<!-- Custom Cancel Modal -->
+<div id="cancelModal" class="custom-modal">
+    <div class="modal-content-box">
+        <h3>Confirm Cancellation</h3>
+        <p>Are you sure you want to cancel this booking?</p>
+        <div class="modal-buttons">
+            <button id="closeModalBtn" class="btn-secondary">No</button>
+            <button id="confirmCancelBtn" class="btn-danger">Yes, Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
